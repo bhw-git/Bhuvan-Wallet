@@ -1,0 +1,18 @@
+$kind: grpc-request
+description: ""
+url: localhost:9090
+methodPath: payvault.payment.v1.PaymentService.ProcessPayment
+methodDescriptor: CugEChlwYXl2YXVsdF9wYXltZW50X3YxLnByb3RvEhNwYXl2YXVsdC5wYXltZW50LnYxIncKFVByb2Nlc3NQYXltZW50UmVxdWVzdBIXCgt0cmFuc2Zlcl9pZBgBIAEoCUICEAESGwoPaWRlbXBvdGVuY3lfa2V5GAIgASgJQgIQARISCgZhbW91bnQYAyABKAlCAhABEhQKCGN1cnJlbmN5GAQgASgJQgIQASJoChZQcm9jZXNzUGF5bWVudFJlc3BvbnNlEhYKCnBheW1lbnRfaWQYASABKAlCAhABEiEKBnN0YXR1cxgCIAEoDjINUGF5bWVudFN0YXR1c0ICEAESEwoHbWVzc2FnZRgDIAEoCUICEAEqoQEKDVBheW1lbnRTdGF0dXMSHgoaUEFZTUVOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIaChZQQVlNRU5UX1NUQVRVU19QRU5ESU5HEAESHAoYUEFZTUVOVF9TVEFUVVNfU1VDQ0VFREVEEAISGwoXUEFZTUVOVF9TVEFUVVNfREVDTElORUQQAxIZChVQQVlNRU5UX1NUQVRVU19GQUlMRUQQBDJ7Cg5QYXltZW50U2VydmljZRJpCg5Qcm9jZXNzUGF5bWVudBIqLnBheXZhdWx0LnBheW1lbnQudjEuUHJvY2Vzc1BheW1lbnRSZXF1ZXN0GisucGF5dmF1bHQucGF5bWVudC52MS5Qcm9jZXNzUGF5bWVudFJlc3BvbnNlQjIKGWNvbS5wYXl2YXVsdC5wYXltZW50LmdycGNCE1BheW1lbnRTZXJ2aWNlUHJvdG9QAQ==
+message:
+  content: |-
+    {
+        "transfer_id": "TRX-1001",
+        "idempotency_key": "idem-1001",
+        "amount": "256.00",
+        "currency": "INR"
+    }
+settings: {}
+schema:
+  source: file
+  location: /Z:/Bhuvan Wallet/payment-service/src/main/proto/payment.proto
+order: 1000

@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package payvault.payment.v1;
+
+option java_multiple_files = true;
+option java_package = "com.payvault.payment.grpc";
+option java_outer_classname = "PaymentServiceProto";
+
+service PaymentService {
+
+  rpc ProcessPayment(ProcessPaymentRequest)
+      returns (ProcessPaymentResponse);
+
+  rpc GetPaymentStatus(GetPaymentStatusRequest)
+      returns (GetPaymentStatusResponse);
+}
+
+message ProcessPaymentRequest {
+  string transfer_id = 1;
+  string idempotency_key = 2;
+  string amount = 3;
+  string currency = 4;
+}
+
+message ProcessPaymentResponse {
+  string payment_id = 1;
+  PaymentStatus status = 2;
+  string message = 3;
+}
+
+message GetPaymentStatusRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentStatusResponse {
+  string payment_id = 1;
+  PaymentStatus status = 2;
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  PAYMENT_STATUS_PENDING = 1;
+  PAYMENT_STATUS_SUCCEEDED = 2;
+  PAYMENT_STATUS_DECLINED = 3;
+  PAYMENT_STATUS_FAILED = 4;
+}

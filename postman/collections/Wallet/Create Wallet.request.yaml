@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/wallets
+method: POST
+body:
+  type: json
+  content: "{\r\n    \"currency\":\"INR\"\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: eyJraWQiOiJ0eDJDQUNVYlR3TmtwQUFVcUFSeFFkMW1pdzczTWwyejNPZzRJUGFKSXNJIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJwYXl2YXVsdCIsInN1YiI6IjEiLCJleHAiOjE3OTMwMDI5NDEsImlhdCI6MTc5MzAwMjA0MSwiZW1haWwiOiJ0ZXN0dXNlcjFAZXhhbXBsZS5jb20iLCJyb2xlcyI6WyJST0xFX1VTRVIiXX0.pY7N3vHY370NWzHtEfVo1foCdOurGHua7R5g_ik4obQ
+order: 4000

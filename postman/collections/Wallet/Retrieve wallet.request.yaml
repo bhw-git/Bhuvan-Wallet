@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/wallets
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0dr6}}"
+order: 5000

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: payment-service
+  grpc:
+    server:
+      port: 9090
+payvault:
+  gateway:
+    # SUCCESS, DECLINED, TIMEOUT or UNAVAILABLE
+    simulation-mode: ${PAYMENT_SIMULATION_MODE:SUCCESS}
+
+    # Simulate a slow gateway response
+    timeout-delay-ms: ${PAYMENT_TIMEOUT_DELAY_MS:5000}
+
+logging:
+  level:
+    com.payvault.payment: INFO

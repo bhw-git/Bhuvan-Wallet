@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: payvault-wallet-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/payvault}
+    username: ${DB_USERNAME:payvault}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time-zone: UTC
+        format_sql: true
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      database: 0
+      connect-timeout: 2s
+      timeout: 2s
+
+  cache:
+    type: redis
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: payvault-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  grpc:
+    client:
+      channel:
+        payment-service:
+          target: static://localhost:9090
+
+payvault:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      ttl: 15m
+
+  payment:
+    grpc:
+      deadline-ms: 3000
+
+logging:
+  level:
+    com.payvault: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: INFO
+    io.grpc: DEBUG
+    io.grpc.netty: DEBUG
+    org.springframework.grpc: DEBUG
+    org.springframework.boot.grpc: DEBUG
+
+  docker:
+    compose:
+      file: docker-compose.yml
+
