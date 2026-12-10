@@ -1,6 +1,7 @@
 package com.payvault.wallet.security.config;
 
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,11 +12,12 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
 
+@Slf4j
 @Configuration
 public class JwtConfig{
     @Bean
     public SecretKey jwtSecretKey(@Value("${payvault.security.jwt.secret}") String encodedSecret){
-        System.out.println("${payvault.security.jwt.secret}");
+        log.debug("JWT secret configured: {}", encodedSecret != null && !encodedSecret.isBlank());
         byte[] keyBytes;
         try{
             keyBytes = Base64.getDecoder().decode(encodedSecret);

@@ -14,14 +14,12 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.Locale;
 
-@Getter
+@Data
 @Entity
 @Table(name = "app_users", uniqueConstraints = {@UniqueConstraint(name = "uk_app_users_email", columnNames = {"email"})})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

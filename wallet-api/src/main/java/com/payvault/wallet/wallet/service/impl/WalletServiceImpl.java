@@ -28,29 +28,17 @@ public class WalletServiceImpl implements WalletService {
     }
     @Transactional
     @Override
-    public WalletResponse createWallet(
-            Long ownerId,
-            CreateWalletRequest request) {
+    public WalletResponse createWallet(Long ownerId, CreateWalletRequest request) {
 
-        AppUser owner = userRepository.findById(ownerId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("User not found"));
+        AppUser owner = userRepository
+                .findById(ownerId).orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        if (owner.getStatus() != UserStatus.ACTIVE) {
-            throw new AccountDisabledException();
-        }
-
-        String currency =
-                request.currency().trim().toUpperCase(Locale.ROOT);
-
-        if (walletRepository.existsByOwner_IdAndCurrency(
-                ownerId, currency)) {
-
+        if (owner.getStatus() != UserStatus.ACTIVE) throw new AccountDisabledException();
+        String currency = request.currency().trim().toUpperCase(Locale.ROOT);
+        if (walletRepository.existsByOwner_IdAndCurrency(ownerId, currency)) {
             throw new WalletAlreadyExistsException();
         }
-
         Wallet wallet = new Wallet(owner, currency);
-
         return WalletResponse.from(walletRepository.save(wallet));
     }
 

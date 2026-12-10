@@ -1,0 +1,10 @@
+payvault:
+  security:
+    jwt:
+      secret: ${TEST_JWT_SECRET}
+      ttl: 15m
+
+spring:
+  docker:
+    compose:
+      enabled: false

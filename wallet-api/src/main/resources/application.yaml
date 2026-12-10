@@ -2,6 +2,11 @@ spring:
   application:
     name: payvault-wallet-api
 
+  config:
+    import:
+      - "optional:file:./.env[.properties]"
+      - "optional:file:../.env[.properties]"
+
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5433/payvault}
     username: ${DB_USERNAME:payvault}
@@ -80,10 +85,10 @@ logging:
     com.payvault: DEBUG
     org.springframework.security: DEBUG
     org.hibernate.SQL: INFO
-    io.grpc: DEBUG
-    io.grpc.netty: DEBUG
-    org.springframework.grpc: DEBUG
-    org.springframework.boot.grpc: DEBUG
+    io.grpc: WARN
+    io.grpc.netty: WARN
+    org.springframework.grpc: WARN
+    org.springframework.boot.grpc: WARN
 
   docker:
     compose:
