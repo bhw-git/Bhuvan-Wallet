@@ -50,6 +50,7 @@ class WalletServiceImplTest {
 
     @BeforeAll
     public static void beforeallTest(){
+        System.out.println("Before All");
 //        Can be used for database connection and stuffs
 //        Should be static as it is bound to class level
 //        Will be executed only once
@@ -59,7 +60,7 @@ class WalletServiceImplTest {
     @BeforeEach
     void setUp() {
         //Executes before each method
-//        System.out.println("Before Each");
+        System.out.println("Before Each");
         owner.setId(ownerId);
         owner.setStatus(UserStatus.ACTIVE);
     }
@@ -71,15 +72,15 @@ class WalletServiceImplTest {
 //    @AfterAll
 //----------------------------------------------------//
 
-//    @AfterEach
-//    public void cleanUp(){
-//        System.out.println("After Each");
-//    }
+    @AfterEach
+    public void cleanUp(){
+        System.out.println("After Each");
+    }
 
-//    @AfterAll
-//    static void destroy(){
-//        System.out.println("After All Executed!!");
-//    }
+    @AfterAll
+    static void destroy(){
+        System.out.println("After All Executed!!");
+    }
 //----------------------------------------------------//
 
 
